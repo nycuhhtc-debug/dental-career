@@ -26,10 +26,11 @@ const questions=[
 ['先存一筆放大鏡基金，想訂一副適合自己的。',7,6],
 ['報名一堂數位牙科實作課。這次不用猜哪裡會考。',11,8],
 ['先存起來。以後想換工作或自己開業，手上有點底。',9,10]],
-['執業第一年','接下來半年，你怎麼排班？','診所調整班表，週六早上那一格還空著。',
-['多接一診，存錢快一點。週五晚上得早點回家了。',5,9,7],
-['跟老師的診，練習新技術。這半天沒有收入。',6,8,11],
-['留白。我想跟家人吃一頓不用看時間的早餐。',4,10]],
+['PGY 第一年','難得這個週六沒排班，你會怎麼安排？','看著行事曆上難得的空白，你突然有點不習慣。',
+['主動加班，多累積一些臨床經驗。',5,9,7],
+['問問學長姊能不能跟診，看看平常接觸不到的病例。',6,8,11],
+['睡到自然醒。上一次自然醒好像是暑假。',5,10],
+['約朋友出去玩，趁大家還約得出來。',4,6]],
 ['執業第三年','最近，好像每天都在重播。','每天做著熟悉的事，卻想不起上次學到新東西是什麼時候。你打算怎麼辦？',
 ['試著帶新人。要教會別人，得先弄懂自己為什麼這樣做。',9,5],
 ['把一年的病例整理成資料，找出最常重做的環節。',8,11],
@@ -55,7 +56,7 @@ function backOne(){answers.pop();show(1)}
 function milestone(){return seen.size<3?'再收集 '+(3-seen.size)+' 種不同結局，開放支線彩蛋。':seen.size<5?'再收集 '+(5-seen.size)+' 種不同結局，解鎖隱藏結局。':'隱藏結局已開放。'}
 function show(n,earned=false){
 if(n===0||n===-1)answers=[];pending=answers.length>0&&answers.length<questions.length
-let surprise=earned&&answers.slice(3).join('')==='233'
+let surprise=earned&&[2,3].includes(answers[3])&&answers[4]===3&&answers[5]===3
 if(surprise){onTime=true;try{localStorage.dentalOnTime='yes'}catch{}}
 let fresh=earned&&!seen.has(n)
 if(earned&&n>=4&&n<=11){seen.add(n);try{localStorage.dentalPaths=JSON.stringify([...seen])}catch{}}
