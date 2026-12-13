@@ -21,10 +21,10 @@ const questions=[
 ['病例量夠不夠，有沒有機會接觸不同科別。',7,5],
 ['實際能動手做多少？還是大部分時間都在旁邊看？',6,9],
 ['薪水、值班次數，還有學長姊看起來快不快樂。',10]],
-['PGY 報到後的第一個發薪日','這筆薪水，你想先怎麼用？','手機跳出薪資入帳通知。扣掉房租和生活費，這個月比實習時多了一點餘裕。',
+['PGY 報到後的第一個發薪日','等手頭寬裕一點，你最想把錢花在哪裡？','手機跳出薪資入帳通知，薪水似乎比實習時多了一點。<br><strong>你看了一下入會費，決定過幾個月再高興。</strong>',
 ['帶家人吃飯。這次，終於輪到我搶帳單。',4,5],
 ['先存一筆放大鏡基金，想訂一副適合自己的。',7,6],
-['報名一堂數位牙科實作課。這次不用猜哪裡會考。',11,8],
+['報名一堂進修課。投資自己，順便投資老師。',11,8],
 ['先存起來。以後想換工作或自己開業，手上有點底。',9,10]],
 ['PGY 第一年','難得這個週六沒排班，你會怎麼安排？','看著行事曆上難得的空白，你突然有點不習慣。',
 ['主動加班，多累積一些臨床經驗。',5,9,7],
@@ -67,7 +67,7 @@ let html=''
 if(n===-1)html='<small>職涯小劇場　／　三章六題・八種人生</small><h1>十年後，<br>你會是哪種牙醫？</h1><article>'+d.stories[0][3].replace('小鎮全科牙醫','黃昏的牙醫診所街景')+'<em>授袍典禮當天 ✦</em></article><p>穿上白袍，和同學拍了上百張照片。<br>家人問：「以後想當什麼樣的牙醫？」<br>你笑著說：「還在想。」</p><p><strong>其實，你連明天要去哪一科報到都還沒看。</strong></p>'+btn('翻開實習班表　→',0,'go')+'<p class="note">'+milestone()+'</p>'
 else if(n<4){
 let k=answers.length,q=questions[k]
-html='<div class=chapter>'+chapters[k>>1]+'<span>0'+(k+1)+' / 06</span></div>'+(bridge[k]?'<div class=bridge>'+bridge[k]+'</div>':'')+'<small>'+q[0]+'</small><h1>'+q[1]+'</h1><p>'+q[2]+'</p>'+q.slice(3).map(([a],i)=>'<button class="opt" onclick="choose('+i+')"><b>'+'ABCD'[i]+'</b><span>'+a+'</span>›</button>').join('')+(k?'<button onclick="backOne()">← 上一題</button>':'')
+html='<div class=chapter>'+chapters[k>>1]+'<span>0'+(k+1)+' / 06</span></div>'+(bridge[k]?'<div class=bridge>'+bridge[k]+'</div>':'')+'<small>'+q[0]+'</small>'+(k===2?'<p>'+q[2]+'</p><h1>'+q[1]+'</h1>':'<h1>'+q[1]+'</h1><p>'+q[2]+'</p>')+q.slice(3).map(([a],i)=>'<button class="opt" onclick="choose('+i+')"><b>'+'ABCD'[i]+'</b><span>'+a+'</span>›</button>').join('')+(k?'<button onclick="backOne()">← 上一題</button>':'')
 }else if(n===13){
 html='<small>我的收藏　'+seen.size+' / 8</small><h1>八種牙醫人生</h1>'+(pending?btn('繼續作答，第 '+(answers.length+1)+' 題 →',1,'go'):'')+'<p>'+milestone()+'</p><div class="grid">'+d.stories.slice(0,8).map((s,i)=>seen.has(i+4)?btn(s[3]+'✦ '+s[0],i+4):'<div class="locked"><b>0'+(i+1)+'　？</b>尚未解鎖</div>').join('')+'</div>'+(onTime?btn('✦ 準時下班的牙醫',15):'<p class="note">🔒 特殊結局　試著把時間留給自己。</p>')+[[14,3,'支線彩蛋'],[12,5,'隱藏結局']].map(([id,num,t])=>openPath(id)?btn('✦ '+t+'　→',id):'<p class="note">🔒 '+t+'　收集 '+num+' 種結局開放</p>').join('')+btn('再走一條路',0,'go')+'<p class="note">收藏存在目前的瀏覽器。每一題都會影響結局。</p>'
 }else if(n===14)html='<small>支線彩蛋</small><h1>下班後，還有別條路</h1>'+d.bonus.map(s=>'<h2>'+s[0]+'</h2>'+story(s)).join('')+btn('回圖鑑',13)
