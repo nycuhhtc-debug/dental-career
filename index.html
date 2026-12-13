@@ -28,14 +28,15 @@ const questions=[
 ['報名一堂進修課。投資自己，順便投資老師。',11,8],
 ['先存起來。以後想換工作或自己開業，手上有點底。',9,10]],
 ['PGY 第一年','難得這個週六沒排班，你會怎麼安排？','看著行事曆上難得的空白，你突然有點不習慣。',
-['主動加班，多累積一些臨床經驗。',5,9,7],
+['主動加班，多累積一些臨床經驗。',9,7],
 ['問問學長姊能不能跟診，看看平常接觸不到的病例。',6,8,11],
-['睡到自然醒。上一次自然醒好像是暑假。',5,10],
-['約朋友出去玩，趁大家還約得出來。',4,6]],
+['睡到自然醒。上一次自然醒好像是暑假。',10],
+['約朋友出去玩，趁大家還約得出來。',6]],
 ['PGY 第二年尾聲','PGY 快結束了，你接下來有什麼打算？','有人在準備考專科，有人在看診所職缺。連上週還說「再看看」的同學，今天都簽約了。',
 ['準備考專科，再花幾年把一個領域學好。',7,8],
-['到診所當全科牙醫，邊看診邊進修。',4,11],
-['先到幾間診所看看，找個合得來的團隊。',10,5],
+['回家鄉的小鎮工作，離家人近一點，生活也比較自在。',4],
+['留在大城市，工作機會多，生活也方便。',5],
+['先到幾間診所看看，找個合得來的團隊。',10],
 ['先訂機票。大一說要去的歐洲，到現在還沒去。']],
 ['PGY 結業聚餐','「如果明天中了三億，你還會當牙醫嗎？」','大家本來在聊工作。這句話一出，整桌都放下了筷子。',
 ['會啊，我其實滿喜歡看診的。',4,5],
@@ -48,7 +49,8 @@ let pending=false,answers=[]
 function last(){
 const scores=Array(12).fill(0)
 answers.forEach((a,k)=>questions[k][3+a].slice(1).forEach(id=>scores[id]+=([3,3,3,2,3,3][k]+[.01,.04,.02,.08,.16,.32][k])))
-if(answers[2]===2)scores[11]+=2; if(answers[4]===3)scores[10]+=1; if(answers[5]===3)scores[9]+=1
+if(answers[2]===2)scores[11]+=2; if(answers[4]===4)scores[10]+=1; if(answers[5]===3)scores[9]+=1
+if(answers[4]===1)scores[4]+=1; if(answers[4]===2)scores[5]+=1
 return scores.indexOf(Math.max(...scores))
 }
 function openPath(n){return n>=16&&n<22?seen.size>=3:n===15?onTime:n===14?seen.size>=3:n===12?seen.size>=5:seen.has(n)}
@@ -57,7 +59,7 @@ function backOne(){answers.pop();show(1)}
 function milestone(){return seen.size<3?'再收集 '+(3-seen.size)+' 種不同結局，開放支線彩蛋。':seen.size<5?'再收集 '+(5-seen.size)+' 種不同結局，解鎖隱藏結局。':'隱藏結局已開放。'}
 function show(n,earned=false){
 if(n===0||n===-1)answers=[];pending=answers.length>0&&answers.length<questions.length
-let surprise=earned&&[2,3].includes(answers[3])&&answers[4]===3&&answers[5]===3
+let surprise=earned&&[2,3].includes(answers[3])&&answers[4]===4&&answers[5]===3
 if(surprise){onTime=true;try{localStorage.dentalOnTime='yes'}catch{}}
 let fresh=earned&&!seen.has(n)
 if(earned&&n>=4&&n<=11){seen.add(n);try{localStorage.dentalPaths=JSON.stringify([...seen])}catch{}}
@@ -68,7 +70,7 @@ let html=''
 if(n===-1)html='<small>職涯小劇場　／　三章六題・八種人生</small><h1>十年後，<br>你會是哪種牙醫？</h1><article>'+d.stories[0][3].replace('小鎮全科牙醫','黃昏的牙醫診所街景')+'<em>授袍典禮當天 ✦</em></article><p>穿上白袍，和同學拍了上百張照片。<br>家人問：「以後想當什麼樣的牙醫？」<br>你笑著說：「還在想。」</p><p><strong>其實，你連明天要去哪一科報到都還沒看。</strong></p>'+btn('翻開實習班表　→',0,'go')+'<p class="note">'+milestone()+'</p>'
 else if(n<4){
 let k=answers.length,q=questions[k]
-html='<div class=chapter>'+chapters[k>>1]+'<span>0'+(k+1)+' / 06</span></div>'+(bridge[k]?'<div class=bridge>'+bridge[k]+'</div>':'')+'<small>'+q[0]+'</small>'+(k===2?'<p>'+q[2]+'</p><h1>'+q[1]+'</h1>':'<h1>'+q[1]+'</h1><p>'+q[2]+'</p>')+q.slice(3).map(([a],i)=>'<button class="opt" onclick="choose('+i+')"><b>'+'ABCD'[i]+'</b><span>'+a+'</span>›</button>').join('')+(k?'<button onclick="backOne()">← 上一題</button>':'')
+html='<div class=chapter>'+chapters[k>>1]+'<span>0'+(k+1)+' / 06</span></div>'+(bridge[k]?'<div class=bridge>'+bridge[k]+'</div>':'')+'<small>'+q[0]+'</small>'+(k===2?'<p>'+q[2]+'</p><h1>'+q[1]+'</h1>':'<h1>'+q[1]+'</h1><p>'+q[2]+'</p>')+q.slice(3).map(([a],i)=>'<button class="opt" onclick="choose('+i+')"><b>'+'ABCDE'[i]+'</b><span>'+a+'</span>›</button>').join('')+(k?'<button onclick="backOne()">← 上一題</button>':'')
 }else if(n===13){
 html='<small>我的收藏　'+seen.size+' / 8</small><h1>八種牙醫人生</h1>'+(pending?btn('繼續作答，第 '+(answers.length+1)+' 題 →',1,'go'):'')+'<p>'+milestone()+'</p><div class="grid">'+d.stories.slice(0,8).map((s,i)=>seen.has(i+4)?btn(s[3]+'✦ '+s[0],i+4):'<div class="locked"><b>0'+(i+1)+'　？</b>尚未解鎖</div>').join('')+'</div>'+(onTime?btn('✦ 準時下班的牙醫',15):'<p class="note">🔒 特殊結局　試著把時間留給自己。</p>')+[[14,3,'支線彩蛋'],[12,5,'隱藏結局']].map(([id,num,t])=>openPath(id)?btn('✦ '+t+'　→',id):'<p class="note">🔒 '+t+'　收集 '+num+' 種結局開放</p>').join('')+btn('再走一條路',0,'go')+'<p class="note">收藏存在目前的瀏覽器。每一題都會影響結局。</p>'
 }else if(n===14)html='<small>支線彩蛋　／　六個故事</small><h1>下班後，還有別條路</h1><div class="grid">'+d.bonus.map((b,j)=>btn(d.stories[12+j][3]+'<span>'+b[0]+'</span>',16+j)).join('')+'</div>'+btn('回圖鑑',13)
