@@ -7,39 +7,64 @@ body{background:white;color:#171717}.scene{aspect-ratio:1.5;background-image:url
 const d={"stories":[["小鎮全科牙醫",["早上幫小朋友塗氟，","下午幫他阿公修假牙。","系統說下一位是初診。"],["你一抬頭，先坐直了：","「老師好。」"],"<div role=\"img\" aria-label=\"小鎮全科牙醫\" class=\"scene\" style=\"background-position:0% 0%\"></div>"],["城市全科牙醫",["捷運站同一個出口有五間牙科。","你在其中一間看全科，","花了三年練根管。"],["病人說：「我找你好久了。」","你正想道謝。","「這附近只有你禮拜六有開。」"],"<div role=\"img\" aria-label=\"城市全科牙醫\" class=\"scene\" style=\"background-position:50% 0%\"></div>"],["都會美學牙醫",["你在市區做美學。","病人說：「我想要自然一點。」","你拿出了比色板。"],["比到第七片，最不自然的","是你臉上的微笑。"],"<div role=\"img\" aria-label=\"都會美學牙醫\" class=\"scene\" style=\"background-position:100% 0%\"></div>"],["醫院口外醫師",["十年後，你終於不用值一線了。","剛下刀，便當熱到第三次。","學弟又打來了。"],["護理師問：「醫師，吃了沒？」","你說：「熱過了。」"],"<div role=\"img\" aria-label=\"醫院口外醫師\" class=\"scene\" style=\"background-position:0% 50%\"></div>"],["學術派牙醫",["白天看門診，晚上改論文。","學弟問你：「老師，為什麼？」","你想了一下。"],["差一點就回他：","「請見表二。」"],"<div role=\"img\" aria-label=\"學術派牙醫\" class=\"scene\" style=\"background-position:50% 50%\"></div>"],["自己開業",["以前同學會問你月薪多少，","現在問你診所一個月做多少。","第一次看到營收，你說：「哇。」"],["扣完房租、人事和材料，","你又說了一次：「哇。」","這次小聲很多。"],"<div role=\"img\" aria-label=\"自己開業\" class=\"scene\" style=\"background-position:100% 50%\"></div>"],["巡迴支援",["星期二，你在診所哄小朋友補牙。","星期四，另一間留了難拔的智齒給你。","同學會上，有人問：「你現在都做什麼？」"],["你想了一下，反問他：","「你問星期幾？」"],"<div role=\"img\" aria-label=\"巡迴支援\" class=\"scene\" style=\"background-position:0% 100%\"></div>"],["數位牙醫",["你買了口掃機，想早點下班。","那天難得準時收診，","你順手按了「立即更新」。"],["晚上十一點，螢幕寫著「剩餘 2 分鐘」。","兩小時前也是。"],"<div role=\"img\" aria-label=\"數位牙醫\" class=\"scene\" style=\"background-position:50% 100%\"></div>"],["還沒選完",["畢業時，你以為這一選就是一輩子。","十年後，學弟妹問你：","「學長，你那時候怎麼選定這條路的？」"],["「你問的是我第一次選，還是第三次？」"],"<div role=\"img\" aria-label=\"還沒選完\" class=\"scene\" style=\"background-position:100% 100%\"></div>"]],"bonus":[["義診牙醫",["你以為出發前要複習的是牙科技術。","結果你練最久的，是"],["怎麼把一間診間","塞進兩個行李箱。"]],["連休派牙醫",["同學找工作先問抽成，","你先問能不能連休四天。","後來你發現，"],["自己排得最順的不是治療計畫，","是出國行程。"]],["永遠在上課的牙醫",["你買了第一副放大鏡，想看清楚一點。","上完週末的進階課，終於看清楚了。"],["還有六堂要上。"]],["斜槓網紅牙醫",["你拍了三十支衛教短片。","今天終於有病人認出你。"],["「醫師，你家那隻貓最近好嗎？」"]],["提早退休的牙醫",["退休第一天，你睡到自然醒。","拿起手機，傳訊息給跟診十年的助理。"],["「今天第一個幾點？」","「醫師，你昨天退休了。」"]],["全職投資人，兼職牙醫",["以前你跟病人說，別一直照鏡子，","一天看十次也不會移動得比較快。"],["說完，你又打開了看盤軟體。"]]]},main=document.querySelector('main'),seen=new Set()
 try{JSON.parse(localStorage.dentalPaths||'[]').forEach(i=>seen.add(i))}catch{}
 const btn=(t,n,c='')=>'<button class="'+c+'" onclick="show('+n+')">'+t+'</button>',story=s=>'<p>'+s[1].join('<br>')+'</p><aside>'+s[2].join('<br>')+'</aside>'
-const paths=[[7,8],[6,11],[4,5],[9,10]]
-const topics=[
-['醫院學長','明天有個少見的病例，要來一起討論嗎？','學長把病例放到你面前。你先問什麼？','下次開刀，我可以跟嗎？','有沒有研究比較過這兩種做法？'],
-['美學學姊','明天要幫一個準新娘設計笑容，要來嗎？','她帶了一疊照片來。你想先做什麼？','聊聊她最喜歡哪張照片裡的自己。','把口掃資料做成模型，試排給她看。'],
-['老家同學','我手上有兩間診所的職缺，你想看看嗎？','兩間診所都願意帶新人。你想去哪裡？','回老家，照顧從小看我長大的鄰居。','留在市區，接觸各式各樣的新病人。'],
-['創業朋友','有幾個診間空著，來聊聊怎麼排班？','你看著空白班表，最想填上什麼？','找固定團隊，把整週的流程排好。','先試幾個地方，每週留一天給自己。']]
-const later=[
-['第二年','多出一個週六，你怎麼安排？','週六多看一診，收入會多一些，但朋友也約了你。','接固定診，存下來做長期計畫。','留給自己，平日再找彈性的機會。'],
-['第三年','最近有點卡住，你想換什麼？','連續三週，你都在週一早上盼著週五。','留在熟悉的團隊，挑一件難事好好磨。','換個環境，跟不同的人學新的做法。'],
-['十年後','哪一句話最讓你開心？','同學會上，朋友翻出你畢業那年的照片。','「你還在做那件事耶，現在都找你了。」','「每次見面，你都在玩新的東西。」']]
+let onTime=false
+try{onTime=localStorage.dentalOnTime==='yes'}catch{}
+d.stories[11]=['準時下班的牙醫',['你沒當上教授，也沒開連鎖診所。','十年後的同學會，大家聊起這些年的成就。','你說：「我每天六點下班。」'],['全桌突然安靜了。','「你們診所還缺人嗎？」'],d.stories[0][3].replace('小鎮全科牙醫','準時下班的牙醫')]
+const questions=[
+['畢業第一天','明天只能跟診半天，你去哪裡？','四則邀請剛好撞期。你最想親眼看看哪一幕？',
+['回老家，看醫師怎麼讓怕看牙的孩子自己爬上診療椅。',4,5],
+['去醫院，跟著團隊討論一個棘手的病例。',7,8],
+['去工作室，看一張笑容的照片怎麼變成一顆門牙。',6,11],
+['跟學長跑兩間診所，看看同一群人怎麼分工。',9,10]],
+['第一年','病人說「怪怪的」，你想多學哪一招？','試戴新門牙時，病人照了三次鏡子，還是說不出哪裡怪。診所補助一堂課，你選哪堂？',
+['練習問話，讓病人說出他一直沒好意思講的事。',4,6],
+['學會查證不同做法的成效，換個診所也有依據。',8,10],
+['學會比對口掃和照片，找出肉眼容易漏掉的差別。',11,5],
+['學會跟技師、助理交接，讓病人少跑一趟。',9,7]],
+['第二年','診所要重排班表，你選哪一份？','三份班表都能接。排定後要滿半年，才能再換。', 
+['固定週六早診。多一筆收入，但週五晚上得早點回家。',5,9,7],
+['每週少一個有收入的診，換半天跟老師學新技術。',6,8,11],
+['不接晚診，收入少一些，總算能跟家人一起吃飯。',4,10]],
+['第三年','候診室又坐滿了，怎麼辦？','連續三週，最後一位病人都等了一小時。院長願意試一個月的新做法，請你先挑一項。',
+['我來管預約，複雜病例多留時間。代價是每天得先看班表。',9,5],
+['整理一個月的延誤紀錄再調流程。這週得多花幾個晚上。',8,11],
+['跟同事輪流支援最忙的時段，換班時多留時間交接。',7,10],
+['每天少約一位，保留緩衝。大家能準時走，但預約得排更久。',4,6]],
+['十年後','最後半天，你留給誰？','老同學傳來幾個邀請。你每週只剩半天能自由安排，一選就得每週固定去，持續一年。',
+['接手老街診所的門診，陪老病人慢慢找回笑容。',4,6],
+['跟醫院團隊追蹤重建病例，找出哪些做法十年後依然耐用。',7,8],
+['跟工程師做一套假牙設計工具，接受前半年可能白忙一場。',9,11],
+['婉拒工作邀約，去當社區球隊最老的板凳球員。',10,5]]]
 let answers=[]
-function last(){let a=answers;return paths[a[0]][a[1]+a[2]+a[3]+a[4]>=2.5?1:a[1]+a[2]+a[3]+a[4]===2?a[4]:0]}
-function openPath(n){return n===14?seen.size>=3:n===12?seen.size>=5:seen.has(n)}
+function last(){
+const scores=Array(12).fill(0)
+answers.forEach((a,k)=>questions[k][3+a].slice(1).forEach(id=>scores[id]+=([2,4,3,3,4][k]+[.01,.04,.02,.08,.16][k])))
+return scores.indexOf(Math.max(...scores))
+}
+function openPath(n){return n===15?onTime:n===14?seen.size>=3:n===12?seen.size>=5:seen.has(n)}
 function choose(i){answers.push(i);if(answers.length===5)show(last(),true);else show(1)}
 function backOne(){answers.pop();show(1)}
 function milestone(){return seen.size<3?'再收集 '+(3-seen.size)+' 種不同結局，開放支線彩蛋。':seen.size<5?'再收集 '+(5-seen.size)+' 種不同結局，解鎖隱藏結局。':'隱藏結局已開放。'}
 function show(n,earned=false){
 if(n===0)answers=[]
+let surprise=earned&&answers.slice(2).join('')==='233'
+if(surprise){onTime=true;try{localStorage.dentalOnTime='yes'}catch{}}
 let fresh=earned&&!seen.has(n)
 if(earned&&n>=4&&n<=11){seen.add(n);try{localStorage.dentalPaths=JSON.stringify([...seen])}catch{}}
+if(surprise)n=15
 if(n>=4&&n!==13&&!openPath(n))n=13
 book.textContent='結局圖鑑 '+seen.size+' / 8'
 let html=''
-if(n===-1)html='<small>職涯小劇場　／　五題・八種人生</small><h1>十年後，<br>你會是哪種牙醫？</h1><article>'+d.stories[0][3]+'<em>畢業第一天 ✦</em></article><p>白袍剛穿上，手機就響了四次。<br>你回的第一則訊息，會把你帶去哪裡？</p>'+btn('打開手機，看看訊息　→',0,'go')+'<p class="note">'+milestone()+'</p>'
+if(n===-1)html='<small>職涯小劇場　／　五題・八種人生</small><h1>十年後，<br>你會是哪種牙醫？</h1><article>'+d.stories[0][3]+'<em>畢業第一天 ✦</em></article><p>白袍剛穿上，手機就響了四次。<br>接下來的五個選擇，會把你帶去哪裡？</p>'+btn('打開手機，看看訊息　→',0,'go')+'<p class="note">'+milestone()+'</p>'
 else if(n<4){
-let k=answers.length,x=topics[answers[0]],q=k===0?['畢業第一天','你先回哪則訊息？','',...topics.map(t=>t[1])]:k===1?['第一份工作',x[2],'',x[3],x[4]]:later[k-2]
-html='<small>0'+(k+1)+' / 05　'+q[0]+'</small><h1>'+q[1]+'</h1><p>'+q[2]+'</p>'+q.slice(3).map((a,i)=>'<button class="opt" onclick="choose('+i+')"><b>'+(k?'AB'[i]:topics[i][0])+'</b><span>'+a+'</span>›</button>').join('')+(k?'<button onclick="backOne()">← 上一題</button>':'')
+let k=answers.length,q=questions[k]
+html='<small>0'+(k+1)+' / 05　'+q[0]+'</small><h1>'+q[1]+'</h1><p>'+q[2]+'</p>'+q.slice(3).map(([a],i)=>'<button class="opt" onclick="choose('+i+')"><b>'+'ABCD'[i]+'</b><span>'+a+'</span>›</button>').join('')+(k?'<button onclick="backOne()">← 上一題</button>':'')
 }else if(n===13){
-html='<small>我的收藏　'+seen.size+' / 8</small><h1>八種牙醫人生</h1><p>'+milestone()+'</p><div class="grid">'+d.stories.slice(0,8).map((s,i)=>seen.has(i+4)?btn(s[3]+'✦ '+s[0],i+4):'<div class="locked"><b>0'+(i+1)+'　？</b>尚未解鎖</div>').join('')+'</div>'+[[14,3,'支線彩蛋'],[12,5,'隱藏結局']].map(([id,num,t])=>openPath(id)?btn('✦ '+t+'　→',id):'<p class="note">🔒 '+t+'　收集 '+num+' 種結局開放</p>').join('')+btn('再走一條路',0,'go')+'<p class="note">收藏存在目前的瀏覽器。第一題換個人回，會走進不同的故事。</p>'
+html='<small>我的收藏　'+seen.size+' / 8</small><h1>八種牙醫人生</h1><p>'+milestone()+'</p><div class="grid">'+d.stories.slice(0,8).map((s,i)=>seen.has(i+4)?btn(s[3]+'✦ '+s[0],i+4):'<div class="locked"><b>0'+(i+1)+'　？</b>尚未解鎖</div>').join('')+'</div>'+(onTime?btn('✦ 準時下班的牙醫',15):'<p class="note">🔒 特殊結局　試著把時間留給自己。</p>')+[[14,3,'支線彩蛋'],[12,5,'隱藏結局']].map(([id,num,t])=>openPath(id)?btn('✦ '+t+'　→',id):'<p class="note">🔒 '+t+'　收集 '+num+' 種結局開放</p>').join('')+btn('再走一條路',0,'go')+'<p class="note">收藏存在目前的瀏覽器。每一題都會影響結局。</p>'
 }else if(n===14)html='<small>支線彩蛋</small><h1>下班後，還有別條路</h1>'+d.bonus.map(s=>'<h2>'+s[0]+'</h2>'+story(s)).join('')+btn('回圖鑑',13)
 else{
 let s=d.stories[n-4]
-html='<small>'+(n===12?'隱藏結局':(fresh?'首次解鎖':earned?'再次相遇':'我的收藏')+'　0'+(n-3)+' / 08')+'</small><h1 class=result>'+s[0]+'</h1>'+s[3]+story(s)+'<button class="go" onclick="card('+(n-4)+')">製作限動圖卡 ↓</button>'+(fresh&&seen.size===3?btn('✦ 新彩蛋開放了',14):fresh&&seen.size===5?btn('✦ 揭曉隱藏結局',12):'')+'<nav>'+btn('換條路試試',0)+btn('看結局圖鑑',13)+'</nav>'+(n===12?'':'<p class="note">'+(earned&&!fresh?'試著換一則訊息，或改變最後一題的選擇。<br>':'')+milestone()+'</p>')
+html='<small>'+(n===15?'特殊結局 ✦':n===12?'隱藏結局':(fresh?'首次解鎖':earned?'再次相遇':'我的收藏')+'　0'+(n-3)+' / 08')+'</small><h1 class=result>'+s[0]+'</h1>'+s[3]+story(s)+'<button class="go" onclick="card('+(n-4)+')">製作限動圖卡 ↓</button>'+(surprise?btn('也收到了職涯結局：'+d.stories[last()-4][0]+' →',last()):'')+(fresh&&seen.size===3?btn('✦ 新彩蛋開放了',14):fresh&&seen.size===5?btn('✦ 揭曉隱藏結局',12):'')+'<nav>'+btn('換條路試試',0)+btn('看結局圖鑑',13)+'</nav>'+(n===12||n===15?'':'<p class="note">'+(earned&&!fresh?'下次試試不同的課程或班表。<br>':'')+milestone()+'</p>')
 }
 main.innerHTML='<section>'+html+'</section>';window.scrollTo(0,0)
 }
@@ -51,8 +76,8 @@ im.src=getComputedStyle(document.querySelector('.scene')).backgroundImage.replac
 try{await im.decode()}catch{alert('圖片載入失敗，請改用瀏覽器開啟。');return}
 g.fillStyle='#ffffff';g.fillRect(0,0,1080,1920)
 function line(t,y,size,color='#153e39'){g.fillStyle=color;g.textAlign='center';g.font='bold '+size+'px sans-serif';g.fillText(t,540,y,960)}
-line('牙醫的各種結局   /   '+(i===8?'隱藏版':'0'+(i+1)),210,38,'#ab482a')
-g.strokeStyle='#181818';g.lineWidth=22;g.strokeRect(51,260,978,135);line(s[0],358,84,'black');g.drawImage(im,i%3*512+2,Math.floor(i/3)*341+2,508,337,40,406,1000,663)
+line('牙醫的各種結局   /   '+(i===11?'特殊版':i===8?'隱藏版':'0'+(i+1)),210,38,'#ab482a')
+g.strokeStyle='#181818';g.lineWidth=22;g.strokeRect(51,260,978,135);line(s[0],358,84,'black');if(i===11)i=0;g.drawImage(im,i%3*512+2,Math.floor(i/3)*341+2,508,337,40,406,1000,663)
 s[1].forEach((t,j)=>line(t,1150+j*60,43))
 g.fillStyle='#f4f4f4';g.fillRect(50,1380,980,235)
 s[2].forEach((t,j)=>line(t,1515+(j-(s[2].length-1)/2)*64,46))
